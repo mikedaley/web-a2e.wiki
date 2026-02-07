@@ -99,9 +99,7 @@ Each drive includes a real-time canvas rendering of the disk surface. This anima
 - **Head position** -- A small indicator shows which quarter-track the drive head is currently positioned over.
 - **Track access heat map** -- Recently accessed tracks glow with a colour intensity proportional to access frequency. The heat decays over time, so you can see which areas of the disk are being read or written in real time.
 - **Write mode indicator** -- The head indicator changes appearance when the drive is in write mode.
-- **Sticker colour** -- Each inserted disk receives a randomly-assigned vintage label colour (cream, manila, pale green, pale blue, pink, yellow, lavender, or white) derived from a hash of the filename.
 - **Hub hole and reinforcement ring** -- The centre of the disk shows the large hub hole and the white reinforcement ring, matching the physical appearance of a 5.25-inch floppy.
-- **Index hole** -- A small hole in the hub ring area, used by the drive hardware to detect disk rotation.
 
 The surface visualisation can be hidden by clicking the **eye icon** in the window title bar. When hidden, the window switches to a compact mode showing only the controls and status indicators.
 
