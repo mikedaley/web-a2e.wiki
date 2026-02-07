@@ -144,7 +144,7 @@ The frame boundary is advanced by exactly `CYCLES_PER_FRAME` rather than set to 
 
 On the JavaScript side, `consumeFrameSamples()` tracks how many audio samples have been generated. At 48,000 Hz / 60 Hz = 800 samples per frame, this provides frame-level synchronization. When one or more frames' worth of samples are generated, `AudioDriver` triggers `onFrameReady`, which calls `renderFrame()` to upload the framebuffer to the WebGL texture.
 
-The `requestAnimationFrame` render loop handles display updates for the non-audio path: debug window updates, beam crosshair overlays, drive LED animations, and forced re-renders when the CPU is paused.
+The `requestAnimationFrame` render loop handles display updates for the non-audio path: debug window updates, beam crosshair overlays, and forced re-renders when the CPU is paused.
 
 ---
 
