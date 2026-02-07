@@ -32,10 +32,9 @@ The emulator accepts the following 5.25-inch disk image formats:
 | **DSK** | `.dsk` | Raw sector-order disk image (140KB). The most common format. Sectors are stored in DOS 3.3 logical order. |
 | **DO** | `.do` | Identical to DSK format. The extension explicitly indicates DOS 3.3 sector ordering. |
 | **PO** | `.po` | ProDOS-order disk image (140KB). Sectors are stored in ProDOS physical order. |
-| **NIB** | `.nib` | Nibblised disk image (232,960 bytes). Stores the raw GCR-encoded data as it appears on the disk surface, including sync bytes, address fields, and data fields. |
 | **WOZ** | `.woz` | Bit-level disk image with timing and metadata. The most accurate format, capable of representing copy-protected disks. Stores individual flux transitions. |
 
-The file input accepts all five extensions: `.dsk`, `.do`, `.po`, `.woz`, and `.nib`.
+The file input accepts all five extensions: `.dsk`, `.do`, `.po` and `.woz`
 
 ## Loading a Disk
 
