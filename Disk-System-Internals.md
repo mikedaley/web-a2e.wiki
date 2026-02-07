@@ -276,7 +276,7 @@ The `advanceBitPosition()` method advances the nibble position based on elapsed 
 
 ## WOZ Format
 
-WOZ is a bit-accurate disk image format that captures exact magnetic flux transitions. It preserves copy-protection schemes and timing variations that sector-based formats cannot represent.
+WOZ is a bit-accurate disk image format that captures exact magnetic flux transitions. It preserves copy-protection schemes and timing variations that sector-based formats cannot represent. **NOTE THAT COPY PROTECTION IS STILL CAUSING SOME ISSUES SO MORE WORK TO BE DONE :) **
 
 ### File Structure
 
