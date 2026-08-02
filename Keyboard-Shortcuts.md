@@ -68,6 +68,8 @@ These shortcuts are handled by the emulator's JavaScript layer, not the Apple II
 | Option+Tab | Cycle focus to the next open window |
 | Option+Shift+Tab | Cycle focus to the previous open window |
 
+The arrow keys can additionally drive the joystick -- see the Cursor Keys toggle in [[Input-Devices]]. They keep working as keys while it is on.
+
 ## Debugger Shortcuts
 
 These shortcuts control the CPU Debugger when the emulator is paused at a breakpoint or in single-step mode:

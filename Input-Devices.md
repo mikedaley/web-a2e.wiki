@@ -110,7 +110,7 @@ The Apple IIe supports two analog paddles (or one joystick with two axes) and up
 
 ### Virtual Joystick Window
 
-Open the **Joystick** window from the **Input** menu. The window contains:
+Open the **Joystick** window from **View > Joystick / Paddles**. The window contains:
 
 - **Joystick area** -- A square pad with a draggable knob. Drag the knob to set the X and Y axis values (0-255 range, with 128 at center).
 - **X/Y values** -- Numeric readout of the current paddle values
@@ -135,6 +135,23 @@ The joystick knob position maps to Apple II paddle values:
 | Bottom-right | X=255, Y=255 |
 
 The paddle values are sent to the emulator via the `_setPaddleValue()` WASM function and are read by Apple II software through the standard paddle I/O addresses (`$C064`-`$C067`).
+
+### Game Controllers
+
+Physical controllers are supported through the Gamepad API. The left stick maps to the two paddle axes, and buttons A and B map to Apple II buttons 0 and 1. A configurable **deadzone** (default 0.1) stops a drifting stick from registering as constant deflection; it is stored under `gamepad-deadzone`.
+
+### Cursor Keys as Joystick
+
+The arrow keys can drive the joystick, giving full deflection (0 or 255 per axis) in each direction -- enough for the many games that only test for hard left/right/up/down.
+
+Crucially, **the arrows keep reaching the Apple's keyboard as normal**. ProDOS selectors, catalog menus and BASIC line editing all keep working while the toggle is on, because the toggle decides whether the arrows *also* move the joystick, not whether they still work as keys.
+
+There are two places to turn it on, and they stay in step with each other:
+
+- the **JOY** switch in the Monitor window's title bar, and
+- **View > Cursor Keys as Joystick** in the menu.
+
+The menu item exists because the Monitor title bar is not on screen in the Play, Code and Debug layouts -- without it the setting would be unreachable there. When the mode is active a **CURSOR KEYS** chip appears in the Monitor title bar. The setting persists under `joystick-cursor-keys`.
 
 ## Mouse
 

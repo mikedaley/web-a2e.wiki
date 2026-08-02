@@ -23,6 +23,10 @@ The Apple //e supported two floppy drives connected to the Disk II controller ca
 
 ---
 
+## Hard Drives
+
+This page covers the 5.25" floppy drives on the Disk II controller. For hard drive volumes -- larger ProDOS disks on `.hdv`, `.po` or `.2mg` images -- see [[SmartPort-Hard-Drives]].
+
 ## Supported Disk Formats
 
 The emulator accepts the following 5.25-inch disk image formats:
