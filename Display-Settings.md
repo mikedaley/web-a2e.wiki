@@ -86,9 +86,9 @@ Signal-path imperfections and environmental characteristics.
 | Setting | Description |
 |---------|-------------|
 | **Bezel Width** | Insets the screen to reveal the surrounding bezel without needing curvature. |
-| **Spill Reach** | How far light from the screen spills onto the bezel. |
-| **Spill Intensity** | How strong that spill is. |
 | **Bezel Color** | Colour picker for the surround. |
+
+The bezel does not reflect the screen. It is matte plastic, and a diffuse surface scatters light rather than forming an image, so there is no reflection of screen content to show — an earlier Spill Reach / Spill Intensity pair attempted it and was removed. The surround's appearance is a static property of the moulding and does not change with what is on screen.
 
 ## Rendering Options
 
