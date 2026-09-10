@@ -2,9 +2,12 @@
 
 The Apple IIe has seven expansion slots (1-7), each providing I/O space and ROM space for peripheral cards. The emulator supports a configurable set of expansion cards that can be installed in their compatible slots.
 
+**Slots belong to the machine.** An Apple II Plus has eight slots numbered from 0, a different set of fixed cards and different defaults, and it remembers its own layout separately from the //e's. Everything below describes the //e unless it says otherwise; see [Apple II Plus Slots](#apple-ii-plus-slots) and [[Machines]].
+
 ## Table of Contents
 
 - [Slot Map](#slot-map)
+- [Apple II Plus Slots](#apple-ii-plus-slots)
 - [Configuring Slots](#configuring-slots)
 - [Available Cards](#available-cards)
 - [Memory Map](#memory-map)
@@ -24,9 +27,28 @@ The default slot configuration matches a typical Apple IIe setup:
 | 6 | Disk II Controller | 5.25" drives |
 | 7 | SmartPort | Hard disk / Clock |
 
+## Apple II Plus Slots
+
+A II Plus motherboard has eight slots, numbered from 0, and its defaults are not the //e's:
+
+| Slot | Default Card | Notes |
+|------|-------------|-------|
+| 0 | 16K Language Card | Fixed -- cannot be changed |
+| 1 | Empty | Printer |
+| 2 | Empty | Modem / Serial |
+| 3 | Empty | Free -- there is no built-in 80-column card |
+| 4 | Empty | |
+| 5 | Empty | |
+| 6 | Disk II Controller | 5.25" drives |
+| 7 | Empty | |
+
+Slot 0 holds the language card that turns a 48K machine into the 64K one nearly all II Plus software expects. It is fixed: the bank switching at `$C080-$C08F` is the same hardware a //e carries on its motherboard, and is not something you could pull out.
+
+Slot layouts are stored **per machine**, because the machines do not agree about what a slot is -- one shared layout would put a II Plus's slot 3 card into a //e's built-in 80-column slot. A machine you have never configured falls back to its own defaults; a machine you deliberately stripped stays stripped.
+
 ## Configuring Slots
 
-Open the **Expansion Slots** window from **View > Expansion Slots** to change which cards are installed.
+Open the **Expansion Slots** window from **View > Expansion Slots** to change which cards are installed. The window builds its slot list from the machine in use, so a //e shows slots 1-7 with slot 3 locked and a II Plus shows 0-7 with slot 0 locked.
 
 ### How It Works
 

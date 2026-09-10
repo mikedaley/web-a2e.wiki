@@ -12,6 +12,7 @@ Open **View > Printer...** for the printer and its paper, and **View > Print Bro
 - [Connecting a Printer](#connecting-a-printer)
 - [Printing from the Apple](#printing-from-the-apple)
 - [The Print Browser](#the-print-browser)
+- [Editing the Printer Fonts](#editing-the-printer-fonts)
 - [How It Works](#how-it-works)
 
 ---
@@ -53,6 +54,17 @@ From Applesoft you can also `PRINT CHR$(4);"PR#1"` inside a program. Software wi
 ## The Print Browser
 
 The Print Browser collects completed pages so you can go back through a session's output. Pages can be saved as images, and the paper rendering is what gets exported -- what you see is what you get.
+
+## Editing the Printer Fonts
+
+The glyph banks the models render from can be authored in a standalone editor at **`/printers/rom-editor.html`**.
+
+- Draws characters dot by dot on the model's own glyph grid.
+- Handles the alternate-language code points each printer swapped in per locale.
+- Imports and exports either as a ROM module or as ASCII dot art.
+- Traces over a scan of a manual's character chart, so a font can be rebuilt from the page it was printed on.
+
+It is one plain page with no build step and no imports, so it opens straight off disk as readily as from the emulator. The printer ROM modules in the source tree remain the authority — the editor's built-in defaults are generated from them, and a check in `npm run check` fails if the two drift apart.
 
 ## How It Works
 

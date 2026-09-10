@@ -8,6 +8,7 @@ This guide walks you through your first session with the Apple //e Emulator -- f
 
 - [Requirements](#requirements)
 - [Opening the Emulator](#opening-the-emulator)
+- [Choosing a Machine](#choosing-a-machine)
 - [Powering On](#powering-on)
 - [The Toolbar](#the-toolbar)
 - [Using the Keyboard](#using-the-keyboard)
@@ -33,9 +34,15 @@ No downloads, plugins, or accounts are needed. The emulator loads entirely in th
 
 ## Opening the Emulator
 
-Navigate to the emulator URL. A loading spinner appears while the WebAssembly core initialises. Once ready, the screen shows TV static (the "no signal" pattern), indicating the virtual Apple //e is powered off.
+Navigate to the emulator URL. A loading spinner appears while the WebAssembly core initialises. Once ready, the screen shows the "no signal" pattern, indicating the virtual machine is powered off.
 
 A floating reminder will point to the power button for first-time visitors.
+
+## Choosing a Machine
+
+The badge beside the Apple logo in the header names the machine you are running, and clicking it lets you change it. An Apple //e is the default; an **Apple II Plus** is also available if its ROMs were supplied when the emulator was built.
+
+Switch before you start work: changing machine rebuilds the emulator, so anything in the drives or in memory is lost, just as it would be on a page reload. Your display settings, volume, character set and speed follow you across. See [[Machines]] for what differs between them.
 
 ## Powering On
 

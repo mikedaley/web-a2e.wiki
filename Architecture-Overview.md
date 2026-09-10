@@ -7,6 +7,7 @@ This page describes the internal architecture of the Apple //e emulator, coverin
 ## Table of Contents
 
 - [Two-Layer Design](#two-layer-design)
+- [Machine Profiles](#machine-profiles)
 - [Component Wiring](#component-wiring)
 - [Audio-Driven Timing](#audio-driven-timing)
 - [Frame Synchronization](#frame-synchronization)
@@ -62,6 +63,24 @@ The emulator is split into two distinct layers:
 The C++ core is compiled to WebAssembly using Emscripten and exposed through a flat C function interface in `src/bindings/wasm_interface.cpp`.
 
 **The WASM module does not run on the main thread.** It is hosted in a dedicated Web Worker, and the main thread talks to it through `WasmProxy`, an ES6 Proxy that turns `_functionName()` calls into asynchronous RPC. The framebuffer and audio ring are shared through `SharedArrayBuffer` so bulk data never crosses as messages. This split is important enough to have its own page -- see [[Worker-Architecture]] -- and it changes how almost every example below is written: WASM calls return Promises, and direct `HEAPU8` access from the main thread is forbidden.
+
+---
+
+## Machine Profiles
+
+The emulator models one machine at a time, and which machine it is comes from a **profile**: `src/core/machine/machine_profile.hpp` holds a `MachineProfile` per machine — CPU variant, timing, memory sizes, display geometry, capabilities, slot layout — and a registry of them.
+
+**The profile is data, not polymorphism.** What differs between a //e and a II Plus is overwhelmingly numbers, and those live in a struct the subsystems read. They are deliberately not virtual methods: `MMU::read`, the video emitters and the CPU dispatch loop are the hottest code in the emulator, and an indirect call on a per-cycle or per-dot path would cost real speed to serve a machine count of two. The rule is: **a number or a flag goes in the profile; a different mechanism goes in a different class that the profile names.**
+
+The profile is threaded by construction, not by lookup. `Emulator(MachineId)` selects it and hands it to `MMU` and `Audio`; `Video` takes it *from the MMU* rather than as a second argument, because the video scanner and the floating bus are the same counters read two ways and a pair that disagreed would be a bug with no way to express it. Cards receive it through `ExpansionCard::setMachine()`.
+
+The compile-time constants in `types.hpp` remain, because they size `std::array` members at compile time and a runtime lookup cannot. They hold the //e's values and `machine_profile.hpp` `static_assert`s every one of them against the profile, so the two descriptions cannot drift. Further assertions pin *relationships* rather than numbers, and `allProfilesValid()` runs a self-consistency check and a compiled-storage check over the whole registry in a `static_assert` — a broken profile does not compile.
+
+Save states carry the machine id straight after the version, because everything after that point is laid out to the saving machine's shape; the id is what lets `importState` refuse a state from a different machine rather than read it as garbage.
+
+The browser layer asks rather than assumes: `src/js/machine/machine-profile.js` fetches the whole profile as one JSON string in a single round trip, and the renderer, the text-selection overlay, the screenshot path and the save-state preview all read the machine's display geometry instead of hardcoding 560x384. A fetch failure falls back to the //e, which is a correct description of a machine that exists.
+
+Switching machines **rebuilds** the emulator — there is no way to convert a running machine into a different one, since the RAM, the cards and the save state are all shaped to the machine that made them. See [[Machines]] for the user-facing side.
 
 ---
 
@@ -333,6 +352,7 @@ Defined in `src/core/types.hpp`:
 
 ## See Also
 
+- [[Machines]] -- The machines modelled, and how a profile describes one
 - [[CPU-Emulation]] -- 65C02 processor details
 - [[Memory-System]] -- MMU, bank switching, soft switches
 - [[Video-Rendering]] -- Per-scanline rendering and video modes
